@@ -20,9 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build index.html from EWF Program (office-tv board)
-        env:
-          EWF_API_KEY: ${{ secrets.EWF_API_KEY }}
+      - name: Build index.html from EWF Program (public office-tv board)
         run: python3 build.py
 
       - name: Commit if anything changed
