@@ -2,14 +2,14 @@
 """
 Rebuild index.html for the Eureka Water office TV.
 
-Reads the board object that the scheduled Claude tasks keep up to date in
-EWF Program (custom tool "office-tv", record board/current), drops it into
-template.html, and writes index.html. No business logic lives here.
+Reads the board that the scheduled Claude tasks keep up to date in EWF Program
+(custom tool "office-tv", record board/current) from its public read-only
+address, drops it into template.html, and writes index.html. No business logic
+lives here.
 
-Needs one GitHub repository secret:
-    EWF_API_KEY   EWF Program's AUTOMATION_KEY (the same key the scheduled
-                  tasks use; kept in Lene's password manager and in Cloudflare)
-EWF_BASE_URL can override the address for testing; it defaults to the live app.
+No key or secret is needed: /public/office-tv.json serves only the board, which
+already holds nothing but names, dates, statuses and percentages, and is shown
+on this public page anyway. EWF_BOARD_URL can override the address for testing.
 
 (Until 7 Dec 2026 this read the Notion page "Eureka TV data". Notion is retired.)
 """
@@ -20,22 +20,14 @@ import sys
 import urllib.error
 import urllib.request
 
-DEFAULT_BASE = "https://ewf-program.dawn-mountain-c0eb.workers.dev"
-DOC_PATH = "/api/apps/custom-office-tv/doc?path=board/current"
+BOARD_URL = "https://ewf-program.dawn-mountain-c0eb.workers.dev/public/office-tv.json"
 TEMPLATE = "template.html"
 OUTPUT = "index.html"
 
 
 def fetch_board():
-    base = (os.environ.get("EWF_BASE_URL", "").strip() or DEFAULT_BASE).rstrip("/")
-    key = os.environ.get("EWF_API_KEY", "").strip()
-    if not key:
-        sys.exit("EWF_API_KEY is not set. Add it under Settings > Secrets and variables > Actions > Secrets.")
-
-    # EWF Program accepts scheduled-task calls as "Authorization: Bearer <AUTOMATION_KEY>"
-    # (see docs/scheduled-tasks.md in the ewf-program repo).
-    req = urllib.request.Request(base + DOC_PATH, headers={
-        "Authorization": "Bearer " + key,
+    url = os.environ.get("EWF_BOARD_URL", "").strip() or BOARD_URL
+    req = urllib.request.Request(url, headers={
         "Accept": "application/json",
         "User-Agent": "eureka-tv-build",
     })
@@ -44,20 +36,18 @@ def fetch_board():
             payload = json.load(r)
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", "replace")[:300]
-        if e.code in (401, 403):
-            sys.exit("EWF Program refused the API key (HTTP %s). Check EWF_API_KEY and that it can read office-tv.\n%s" % (e.code, body))
-        sys.exit("EWF Program returned HTTP %s: %s" % (e.code, body))
+        sys.exit("EWF Program returned HTTP %s for %s: %s" % (e.code, url, body))
     except (urllib.error.URLError, json.JSONDecodeError) as e:
-        sys.exit("Could not read EWF Program at %s: %s" % (base, e))
+        sys.exit("Could not read the board from %s: %s" % (url, e))
 
-    # Accept the record wrapped the way the API returns it
-    # ({"data": {"exists": true, "data": {...board...}}}) or a bare board.
+    # The public address returns the board itself. Also accept it wrapped the
+    # way the signed-in API returns it ({"data": {"data": {...}}}).
     board = payload
     for _ in range(3):
         if isinstance(board, dict) and "jobs" not in board and isinstance(board.get("data"), dict):
             board = board["data"]
     if not isinstance(board, dict) or "jobs" not in board:
-        sys.exit("EWF Program answered, but board/current did not contain the board. Nothing built.")
+        sys.exit("EWF Program answered, but the response did not contain the board. Nothing built.")
     return board
 
 
