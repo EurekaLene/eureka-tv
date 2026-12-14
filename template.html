@@ -100,6 +100,49 @@
   .slot .ss{font-size:18px;line-height:1.25;margin-top:3px}
   .slot .sl{font-size:16px;color:var(--dim);margin-top:3px}
 
+  /* ---------- RFQ list with age timeline (screen s1) ---------- */
+  .rfq{height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    display:flex;flex-direction:column;overflow:hidden}
+  .rfqrow{display:grid;grid-template-columns:minmax(0,1fr) 250px 130px 640px 110px;align-items:center;
+    column-gap:22px;padding:0 26px}
+  .rfqhead{flex:0 0 58px;border-bottom:1px solid var(--line);font-size:16px;color:var(--dimmer);
+    text-transform:uppercase;letter-spacing:1.2px}
+  .rfqbody{flex:1;min-height:0;display:flex;flex-direction:column}
+  .rfqbody .rfqrow{flex:0 0 60px;border-bottom:1px solid #1d2632}
+  .rfqbody .rfqrow:nth-child(even){background:#121923}
+  .rfqrow .rt{font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rfqrow .rm{font-size:16px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rfqrow .rm b{color:var(--text);font-weight:600}
+  .rfqrow .rm .na{color:var(--amber);font-weight:600}
+  .stp{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:600;padding:5px 13px 5px 11px;
+    border-radius:20px;background:var(--panel2);white-space:nowrap}
+  .stp i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .rfqrow .due{font-size:18px;color:var(--dim);white-space:nowrap}
+  .rfqrow .due.late{color:var(--red);font-weight:600}
+  .rfqrow .age{text-align:right;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rfqrow .age small{font-size:15px;font-weight:500;color:var(--dim);margin-left:2px}
+  .rfqrow .age.old{color:var(--dimmer)}
+  .agetl{position:relative;height:100%}
+  .agetl .wk{position:absolute;top:0;bottom:0;border-left:1px dashed #253041}
+  .agetl .wkl{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--dimmer);white-space:nowrap}
+  .agetl .now{position:absolute;top:0;bottom:0;right:0;border-right:2px solid var(--blue)}
+  .agetl .t30{position:absolute;top:0;bottom:0;border-left:2px dashed #6b7686}
+  .rfqhead .agetl .t30l{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--panel);
+    padding:2px 8px;border-radius:10px;font-size:13px;color:var(--text);border:1px solid #6b7686;white-space:nowrap}
+  .rfqhead .agetl .nowl{position:absolute;right:0;top:50%;transform:translate(50%,-50%);background:var(--blue);
+    color:#fff;padding:2px 8px;border-radius:10px;font-size:13px;font-weight:600}
+  .agebar{position:absolute;top:50%;height:24px;transform:translateY(-50%);border-radius:12px;min-width:12px}
+  .agebar.cut{border-top-left-radius:0;border-bottom-left-radius:0}
+  .agebar.old{background:#4a5260 !important}
+  .agebar .dot{position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:inherit;border:2px solid var(--panel)}
+  .agebar.cut .dot{display:none}
+  .agebar .arr{position:absolute;left:-22px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--dimmer)}
+  .rfqfoot{flex:0 0 auto;padding:10px 26px;color:var(--dimmer);font-size:17px;border-top:1px solid var(--line);
+    display:flex;gap:28px;align-items:center}
+  .rfqfoot .key{display:inline-flex;align-items:center;gap:8px}
+  .rfqfoot .key i{width:28px;height:12px;border-radius:6px;display:inline-block}
+  .rfqfoot .more{margin-left:auto;color:var(--dim)}
+
   /* ---------- scheduled site work (bottom of the calendar screen) ---------- */
   .calsplit{display:flex;flex-direction:column;gap:18px;height:100%}
   .calsplit .calwrap{flex:0 0 470px;height:auto;min-height:0;gap:16px}
@@ -559,6 +602,77 @@ const SECONDS_PER_SCREEN = 30;
 
   /* how many cards fit before we start summarising */
   var MAX_CARDS = 7;
+
+
+  /* Request for Quotes as a list with an age timeline. Each bar runs from the
+     day the RFQ came in to today; once an RFQ is more than 30 days old its bar
+     goes grey. Needs "rcv" (YYYY-MM-DD) on the quote items; without it the
+     screen falls back to the old status columns. */
+  function buildRfqList(groups){
+    var WIN = 56, MAXR = 13, OLD = 30;
+    var SM = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var now = brisbaneNow();
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    function dayNo(s){
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+      return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - t0) / 86400000) : null;
+    }
+    function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+    function pct(n){ return ((n + WIN) / WIN * 100).toFixed(3) + "%"; }   // n = day offset, -WIN..0
+
+    var rows = [];
+    groups.forEach(function(g, gi){
+      g.items.forEach(function(it){
+        var r = dayNo(it.rcv);
+        rows.push({g: g, gi: gi, it: it, age: r === null ? null : -r});
+      });
+    });
+    // Status order first, oldest first within a status.
+    rows.sort(function(a, b){ return a.gi - b.gi || (b.age == null ? -1 : b.age) - (a.age == null ? -1 : a.age); });
+
+    // Week gridlines on Mondays, labelled with the date.
+    var ticks = "", lbls = "";
+    for (var n = -WIN + 1; n <= 0; n++){
+      var d = new Date(t0 + n * 86400000);
+      if (d.getUTCDay() === 1){
+        ticks += '<div class="wk" style="left:' + pct(n) + '"></div>';
+        if (n < -4 && Math.abs(n + OLD) > 6) lbls += '<div class="wkl" style="left:' + pct(n) + '">' + d.getUTCDate() + ' ' + SM[d.getUTCMonth()] + '</div>';
+      }
+    }
+    var t30 = '<div class="t30" style="left:' + pct(-OLD) + '"></div>';
+    var html = '<div class="rfqrow rfqhead"><div>RFQ &middot; quote ref &middot; who</div><div>Status</div><div>Quote due</div>' +
+               '<div class="agetl">' + ticks + lbls + t30 + '<div class="t30l" style="left:' + pct(-OLD) + '">30 days</div><div class="now"></div><div class="nowl">Today</div></div>' +
+               '<div style="text-align:right">Age</div></div><div class="rfqbody">';
+    if (!rows.length) html += '<div class="empty" style="padding:26px">No open RFQs</div>';
+    rows.slice(0, MAXR).forEach(function(x){
+      var it = x.it, col = x.g.colour === "dim" ? "#39c5cf" : (C[x.g.colour] || C.dim);   // New RFQ in teal so it never looks like the over-30-days grey
+      var who = it.who ? "<b>" + esc(it.who) + "</b>" : '<span class="na">Needs assigning</span>';
+      var meta = (it.ref ? esc(it.ref) + " &nbsp;&middot;&nbsp; " : "") + who;
+      var due = "", dn = dayNo(it.due);
+      if (dn !== null){
+        var dd = new Date(t0 + dn * 86400000);
+        due = '<span class="due' + (dn < 0 ? " late" : "") + '">' + dd.getUTCDate() + " " + SM[dd.getUTCMonth()] + '</span>';
+      } else { due = '<span class="due">&ndash;</span>'; }
+      var bar = "", age = '<div class="age">&ndash;</div>';
+      if (x.age !== null){
+        var old = x.age > OLD, start = Math.max(-x.age, -WIN), cut = -x.age < -WIN;
+        bar = '<div class="agebar' + (old ? " old" : "") + (cut ? " cut" : "") + '" style="left:' + pct(start) +
+              ';right:0;background:' + col + '"><span class="dot"></span>' + (cut ? '<span class="arr">&lsaquo;</span>' : '') + '</div>';
+        age = '<div class="age' + (old ? " old" : "") + '">' + x.age + '<small>d</small></div>';
+      }
+      html += '<div class="rfqrow"><div style="min-width:0"><div class="rt">' + esc(it.t) + '</div><div class="rm">' + meta + '</div></div>' +
+              '<div><span class="stp"><i style="background:' + col + '"></i>' + esc(x.g.status) + '</span></div>' +
+              '<div>' + due + '</div>' +
+              '<div class="agetl">' + ticks + t30 + '<div class="now"></div>' + bar + '</div>' + age + '</div>';
+    });
+    html += '</div><div class="rfqfoot"><span class="key"><i style="background:linear-gradient(90deg,#39c5cf 0 25%,var(--blue) 25% 50%,var(--orange) 50% 75%,var(--purple) 75%)"></i>Under 30 days (status colour)</span>' +
+            '<span class="key"><i style="background:#4a5260"></i>Over 30 days</span>' +
+            '<span class="key">&lsaquo; started before ' + (function(){ var d = new Date(t0 - (WIN - 1) * 86400000); return d.getUTCDate() + " " + SM[d.getUTCMonth()]; })() + '</span>' +
+            (rows.length > MAXR ? '<span class="more">+' + (rows.length - MAXR) + ' more not shown (newest)</span>' : '<span class="more">' + rows.length + ' open</span>') + '</div>';
+    var host = document.getElementById("quoteCols");
+    host.className = "rfq";
+    host.innerHTML = html;
+  }
 
   function buildCols(target, groups, dropEmpty){
     var host = document.getElementById(target);
@@ -1127,9 +1241,9 @@ const SECONDS_PER_SCREEN = 30;
   /* Quotes already sent are off the wall: the screen is about RFQs still
      being worked on. The data page still carries the group; it is dropped
      here so there is one place to change if it is ever wanted back. */
-  buildCols("quoteCols", DATA.quotes.filter(function(g){
-    return g.status !== "Quote sent";
-  }), false);
+  var openQ = DATA.quotes.filter(function(g){ return g.status !== "Quote sent"; });
+  var hasAge = openQ.some(function(g){ return g.items.some(function(it){ return it.rcv; }); });
+  if (hasAge){ buildRfqList(openQ); } else { buildCols("quoteCols", openQ, false); }
   buildCalendar();
   buildSite();
   if (insRows.length){ buildInsurance(); }
