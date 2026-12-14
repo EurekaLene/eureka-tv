@@ -100,6 +100,51 @@
   .slot .ss{font-size:18px;line-height:1.25;margin-top:3px}
   .slot .sl{font-size:16px;color:var(--dim);margin-top:3px}
 
+  /* ---------- scheduled site work (bottom of the calendar screen) ---------- */
+  .calsplit{display:flex;flex-direction:column;gap:18px;height:100%}
+  .calsplit .calwrap{flex:0 0 470px;height:auto;min-height:0;gap:16px}
+  .calsplit .today{padding:16px 24px}
+  .calsplit .today h3{font-size:19px;margin-bottom:10px}
+  .calsplit .ev .tm,.calsplit .ev .sb{font-size:23px}
+  .calsplit .dayhead{padding:8px 10px 7px}
+  .calsplit .dayhead .dn{font-size:26px}
+  .calsplit .dayhead .dw{font-size:16px}
+  .calsplit .daybody{padding:9px;gap:7px}
+  .calsplit .slot{padding:7px 9px}
+  .calsplit .slot .st{font-size:15px}
+  .calsplit .slot .ss{font-size:16px}
+  .site{flex:1;min-height:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:16px 22px 18px;display:flex;flex-direction:column}
+  .sitehead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .sitehead .ic{color:#fff;background:#2e8b4f;border-radius:8px;padding:4px 7px;display:flex}
+  .sitehead h3{font-size:19px;font-weight:600;color:var(--dim);letter-spacing:1.5px;text-transform:uppercase}
+  .sitehead .n{margin-left:auto;font-size:18px;color:var(--dim)}
+  .tl{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:540px repeat(14,1fr);
+    grid-template-rows:38px repeat(5,1fr);row-gap:8px}
+  .tl .lh{font-size:15px;color:var(--dimmer);text-transform:uppercase;letter-spacing:1.2px;
+    border-bottom:1px solid var(--line);padding-top:8px}
+  .tl .dh{text-align:center;font-size:16px;color:var(--dim);border-bottom:1px solid var(--line);padding-top:6px;white-space:nowrap}
+  .tl .dh b{color:var(--text);font-weight:600;font-size:18px;margin-left:5px}
+  .tl .dh.we{color:var(--dimmer)} .tl .dh.we b{color:var(--dim)}
+  .tl .dh.td{color:#fff;background:var(--blue);border-radius:8px 8px 0 0;border-bottom-color:var(--blue)}
+  .tl .dh.td b{color:#fff}
+  .colbg{grid-row:2 / span 5;border-left:1px dashed #222c39}
+  .colbg.we{background:#10161f}
+  .colbg.td{background:rgba(74,158,255,.07);border-left:2px solid var(--blue)}
+  .lab{align-self:center;padding:0 18px 0 12px;overflow:hidden;white-space:nowrap;border-left:4px solid var(--green)}
+  .lab .lt{font-size:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+  .lab .lm{font-size:17px;color:var(--dim);margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+  .lab .lm b{color:var(--text);font-weight:600}
+  .vbar{z-index:2;align-self:center;height:100%;max-height:52px;margin:0 3px;
+    background:linear-gradient(90deg,#1f6b3a,#24804a);border:1px solid var(--green);border-radius:10px;
+    display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;overflow:hidden;white-space:nowrap}
+  .vbar .tk{color:#bff3cc;display:flex;flex:0 0 auto}
+  .vbar .bm{font-size:16px;font-weight:600;color:#e3f7e8;overflow:hidden;text-overflow:ellipsis}
+  .vbar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+  .vbar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+  .siteempty{grid-column:1 / -1;grid-row:2 / span 5;align-self:center;text-align:center;
+    color:var(--dimmer);font-size:22px;font-style:italic;z-index:2}
+
   /* ---------- insurance screen ----------
      A stat row over a plain list, rather than the kanban used by the boards.
      The useful comparison is "how many days" read straight down a single
@@ -320,12 +365,18 @@ const SECONDS_PER_SCREEN = 30;
     <section class="screen" id="s0"><div class="cols" id="jobCols"></div></section>
     <section class="screen" id="s1"><div class="cols" id="quoteCols"></div></section>
     <section class="screen" id="s2">
+      <div id="calHost">
       <div class="calwrap">
         <div class="today">
           <h3 id="todayHead">Today</h3>
           <div class="todayrow" id="todayRow"></div>
         </div>
         <div class="week" id="weekGrid"></div>
+      </div>
+      <div class="site" id="siteBox" style="display:none">
+        <div class="sitehead"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><h3>Scheduled site work &middot; next 2 weeks</h3><span class="n" id="siteCount"></span></div>
+        <div class="tl" id="siteGrid"></div>
+      </div>
       </div>
     </section>
     <section class="screen" id="s3">
@@ -543,6 +594,58 @@ const SECONDS_PER_SCREEN = 30;
       col.appendChild(body);
       host.appendChild(col);
     });
+  }
+
+
+  /* Scheduled site work: EWF Program internal jobs with a site visit, as
+     DATA.site = [{t, where, who, start:"YYYY-MM-DD", end, time}]. Without a
+     "site" key the calendar keeps its full height, as before. */
+  function buildSite(){
+    var host = document.getElementById("calHost");
+    var box = document.getElementById("siteBox");
+    if (!Array.isArray(DATA.site)){ host.className = ""; host.style.height = "100%"; box.style.display = "none"; return; }
+    host.className = "calsplit"; box.style.display = "";
+    var SPAN = 14, ROWS = 5, SD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    var now = brisbaneNow();
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    function dayNo(s){
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+      return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - t0) / 86400000) : null;
+    }
+    function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+    var truck = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>';
+    var vis = DATA.site.map(function(v){
+      var a = dayNo(v.start), b = dayNo(v.end || v.start);
+      if (a === null) return null;
+      if (b === null || b < a) b = a;
+      return {v: v, a: a, b: b};
+    }).filter(function(x){ return x && x.b >= 0 && x.a < SPAN; })
+      .sort(function(x, y){ return x.a - y.a || x.b - y.b; });
+    var html = '<div class="lh" style="grid-column:1;grid-row:1">Job &middot; where &middot; who</div>';
+    for (var i = 0; i < SPAN; i++){
+      var d = new Date(t0 + i * 86400000), wd = d.getUTCDay();
+      var cls = (i === 0 ? "td" : "") + (wd === 0 || wd === 6 ? " we" : "");
+      html += '<div class="dh ' + cls + '" style="grid-column:' + (i + 2) + ';grid-row:1">' +
+              (i === 0 ? "Today" : SD[wd]) + '<b>' + d.getUTCDate() + '</b></div>' +
+              '<div class="colbg ' + cls + '" style="grid-column:' + (i + 2) + '"></div>';
+    }
+    if (!vis.length){
+      html += '<div class="siteempty">No site visits booked in the next 2 weeks</div>';
+    }
+    vis.slice(0, ROWS).forEach(function(x, r){
+      var v = x.v, a = Math.max(x.a, 0), b = Math.min(x.b, SPAN - 1), n = b - a + 1;
+      var meta = [v.where ? esc(v.where) : "", v.who ? "<b>" + esc(v.who) + "</b>" : ""].filter(Boolean).join(" &nbsp;&middot;&nbsp; ");
+      html += '<div class="lab" style="grid-column:1;grid-row:' + (r + 2) + '"><div class="lt">' + esc(v.t) + '</div>' +
+              (meta ? '<div class="lm">' + meta + '</div>' : '') + '</div>';
+      var cut = (x.a < 0 ? " cut-l" : "") + (x.b > SPAN - 1 ? " cut-r" : "");
+      html += '<div class="vbar' + cut + '" style="grid-column:' + (a + 2) + ' / span ' + n + ';grid-row:' + (r + 2) + '">' +
+              (n > 1 ? '<span class="tk">' + truck + '</span>' : '') +
+              '<span class="bm">' + esc(v.time || "All day") + '</span></div>';
+    });
+    document.getElementById("siteGrid").innerHTML = html;
+    var extra = vis.length - ROWS;
+    document.getElementById("siteCount").textContent = vis.length === 1 ? "1 visit" :
+      vis.length + " visits" + (extra > 0 ? "  \u00b7  " + extra + " more not shown" : "");
   }
 
   function buildCalendar(){
@@ -980,6 +1083,7 @@ const SECONDS_PER_SCREEN = 30;
     return g.status !== "Quote sent";
   }), false);
   buildCalendar();
+  buildSite();
   if (insRows.length){ buildInsurance(); }
   if (regRows.length){ buildRego(); }
   if (rid){
