@@ -100,6 +100,49 @@
   .slot .ss{font-size:18px;line-height:1.25;margin-top:3px}
   .slot .sl{font-size:16px;color:var(--dim);margin-top:3px}
 
+  /* ---------- RFQ list with age timeline (screen s1) ---------- */
+  .rfq{height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    display:flex;flex-direction:column;overflow:hidden}
+  .rfqrow{display:grid;grid-template-columns:minmax(0,1fr) 250px 130px 640px 110px;align-items:center;
+    column-gap:22px;padding:0 26px}
+  .rfqhead{flex:0 0 58px;border-bottom:1px solid var(--line);font-size:16px;color:var(--dimmer);
+    text-transform:uppercase;letter-spacing:1.2px}
+  .rfqbody{flex:1;min-height:0;display:flex;flex-direction:column}
+  .rfqbody .rfqrow{flex:0 0 60px;border-bottom:1px solid #1d2632}
+  .rfqbody .rfqrow:nth-child(even){background:#121923}
+  .rfqrow .rt{font-size:21px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rfqrow .rm{font-size:16px;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rfqrow .rm b{color:var(--text);font-weight:600}
+  .rfqrow .rm .na{color:var(--amber);font-weight:600}
+  .stp{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:600;padding:5px 13px 5px 11px;
+    border-radius:20px;background:var(--panel2);white-space:nowrap}
+  .stp i{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .rfqrow .due{font-size:18px;color:var(--dim);white-space:nowrap}
+  .rfqrow .due.late{color:var(--red);font-weight:600}
+  .rfqrow .age{text-align:right;font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .rfqrow .age small{font-size:15px;font-weight:500;color:var(--dim);margin-left:2px}
+  .rfqrow .age.old{color:var(--dimmer)}
+  .agetl{position:relative;height:100%}
+  .agetl .wk{position:absolute;top:0;bottom:0;border-left:1px dashed #253041}
+  .agetl .wkl{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:14px;color:var(--dimmer);white-space:nowrap}
+  .agetl .now{position:absolute;top:0;bottom:0;right:0;border-right:2px solid var(--blue)}
+  .agetl .t30{position:absolute;top:0;bottom:0;border-left:2px dashed #6b7686}
+  .rfqhead .agetl .t30l{position:absolute;top:50%;transform:translate(-50%,-50%);background:var(--panel);
+    padding:2px 8px;border-radius:10px;font-size:13px;color:var(--text);border:1px solid #6b7686;white-space:nowrap}
+  .rfqhead .agetl .nowl{position:absolute;right:0;top:50%;transform:translate(50%,-50%);background:var(--blue);
+    color:#fff;padding:2px 8px;border-radius:10px;font-size:13px;font-weight:600}
+  .agebar{position:absolute;top:50%;height:24px;transform:translateY(-50%);border-radius:12px;min-width:12px}
+  .agebar.cut{border-top-left-radius:0;border-bottom-left-radius:0}
+  .agebar.old{background:#4a5260 !important}
+  .agebar .dot{position:absolute;left:-5px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:inherit;border:2px solid var(--panel)}
+  .agebar.cut .dot{display:none}
+  .agebar .arr{position:absolute;left:-22px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--dimmer)}
+  .rfqfoot{flex:0 0 auto;padding:10px 26px;color:var(--dimmer);font-size:17px;border-top:1px solid var(--line);
+    display:flex;gap:28px;align-items:center}
+  .rfqfoot .key{display:inline-flex;align-items:center;gap:8px}
+  .rfqfoot .key i{width:28px;height:12px;border-radius:6px;display:inline-block}
+  .rfqfoot .more{margin-left:auto;color:var(--dim)}
+
   /* ---------- scheduled site work (bottom of the calendar screen) ---------- */
   .calsplit{display:flex;flex-direction:column;gap:18px;height:100%}
   .calsplit .calwrap{flex:0 0 470px;height:auto;min-height:0;gap:16px}
@@ -142,6 +185,19 @@
   .vbar .bm{font-size:16px;font-weight:600;color:#e3f7e8;overflow:hidden;text-overflow:ellipsis}
   .vbar.cut-l{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
   .vbar.cut-r{border-top-right-radius:0;border-bottom-right-radius:0;margin-right:0}
+  .tl.gap{grid-template-columns:470px 140px repeat(14,1fr)}
+  .tl.gap .vbar{padding:0 4px}
+  .tl.gap .vbar .bm{font-size:15px}
+  .tl .dh.gp{color:#1b1300;background:var(--amber);border-radius:8px 8px 0 0;border-bottom-color:var(--amber);font-weight:600}
+  .tl .dh.gp b{color:#1b1300}
+  .gapcol{grid-row:2 / span 5;margin-right:10px;border-radius:0 0 10px 10px;
+    border:2px dashed var(--amber);border-top:none;
+    background:repeating-linear-gradient(135deg,rgba(227,160,8,.16) 0 12px,rgba(227,160,8,.04) 12px 24px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:8px}
+  .gapcol .gn{font-size:40px;font-weight:700;color:var(--amber);line-height:1}
+  .gapcol .gu{font-size:17px;font-weight:600;color:var(--amber);text-transform:uppercase;letter-spacing:1px}
+  .gapcol .gt{font-size:15px;color:var(--dim);line-height:1.3}
+  .gapcol .gs{font-size:26px;color:var(--amber);letter-spacing:4px;line-height:1}
   .siteempty{grid-column:1 / -1;grid-row:2 / span 5;align-self:center;text-align:center;
     color:var(--dimmer);font-size:22px;font-style:italic;z-index:2}
 
@@ -343,7 +399,7 @@
    DATA  -  this whole block is replaced automatically each refresh.
    ===================================================================== */
 const DATA = {
-  "generated": "Monday 14 December 2026, 1:50pm",
+  "generated": "Monday 14 December 2026, 2:22pm",
   "insurance": [
     {
       "days": 460,
@@ -474,6 +530,10 @@ const DATA = {
         {
           "m": "Required <b>31 Dec</b>",
           "t": "Glencore MIM Mount Isa - Diphoterine eyewash solution 50 mL x 2"
+        },
+        {
+          "m": "Required <b>1 Jan</b>",
+          "t": "South32 Cannington - Grundfos CRI20-12 vertical multistage pump"
         },
         {
           "m": "Required <b>14 Jan</b>",
@@ -640,22 +700,32 @@ const DATA = {
       "items": [
         {
           "m": "<b>261117CMG1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-17",
+          "ref": "261117CMG1",
           "t": "CMG - Seawater desalination plant 100,000-300,000 L/day, Denarau Fiji resort"
         },
         {
           "m": "<b>261012PRV1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-12",
+          "ref": "261012PRV1",
           "t": "Prvidr - replacement 0.1um Z1-R filter cartridge"
         },
         {
           "m": "<b>261003SHA1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-03",
+          "ref": "261003SHA1",
           "t": "Sharon Jensen - Undersink RO with alkaliser, Townsville residential"
         },
         {
           "m": "<b>261202TOM1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-02",
+          "ref": "261202TOM1",
           "t": "Tomos Aquarium - Seawater UF system for coral aquaculture recirculation"
         },
         {
           "m": "<b>260921TOW1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-09-21",
+          "ref": "260921TOW1",
           "t": "Townsville Turf Club - dual water supply project management and technical support"
         }
       ],
@@ -665,12 +735,16 @@ const DATA = {
       "colour": "blue",
       "items": [
         {
+          "due": "2026-09-30",
           "m": "Needs assigning &nbsp;&#183;&nbsp; Due 30 Sep",
+          "rcv": "2026-09-30",
           "t": "JBS - Softener repair"
         },
         {
           "m": "Andrew L",
-          "t": "Toni Pivotto - RO system for bore water, Moody Rd"
+          "rcv": "2026-12-03",
+          "t": "Toni Pivotto - RO system for bore water, Moody Rd",
+          "who": "Andrew L"
         }
       ],
       "status": "Assigned"
@@ -690,162 +764,235 @@ const DATA = {
       "items": [
         {
           "m": "<b>261009ACM1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-09",
+          "ref": "261009ACM1",
           "t": "ACME - Fridge ABC Twin Door (261009ACM1)"
         },
         {
           "m": "<b>260901Agg</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-20",
+          "ref": "260901Agg",
           "t": "Aggreko - Heat exchanger chemical cleaning and flow testing"
         },
         {
           "m": "<b>261110AUS01</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-10",
+          "ref": "261110AUS01",
           "t": "Austral Resources - 10 inch sediment and carbon filter cartridges, 25 of each (261110AUS01)"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-11-20",
           "t": "Austral Resources - IBC of caustic (NaOH)"
         },
         {
           "m": "<b>261210AIM1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-11",
+          "ref": "261210AIM1",
           "t": "Australian Institute of Marine Science (AIMS) - Multicyclone 16 Pro"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-20",
           "t": "Belinda Andrejevich - RO clean-in-place system and cleaning chemicals"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-20",
           "t": "Christopher Oudy (Cash Sales) - Bore water mineral analysis"
         },
         {
           "m": "<b>260930DAN1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-09-30",
+          "ref": "260930DAN1",
           "t": "Danielle Stone - water test for tissue culture irrigation"
         },
         {
           "m": "<b>261029FER1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-29",
+          "ref": "261029FER1",
           "t": "Ferrier Engineering - RO/desalination system for hard, salty bore water (Rosevale QLD)"
         },
         {
           "m": "<b>EWF-WTP-261012-2020</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-20",
+          "ref": "EWF-WTP-261012-2020",
           "t": "Gary Cunningham - Water treatment system, Harveys Range Road bore"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-20",
           "t": "Glencore - CRL - 48 x C24 filter cloths, Coppe 32"
         },
         {
           "m": "<b>261012GLE1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-12",
+          "ref": "261012GLE1",
           "t": "Glencore - CRL - Requote, 48 x C24 filter cloths Coppe 32 (PR 5826163)"
         },
         {
           "m": "<b>260922GLE2</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-09-22",
+          "ref": "260922GLE2",
           "t": "Glencore - MIM Copper - 500 x 5 micron filter elements FC-PS-2530-05"
         },
         {
           "m": "<b>261116GLE1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-16",
+          "ref": "261116GLE1",
           "t": "Glencore - MIM Copper - 6 x 20\" x 2.5\" 10 micron sediment filters"
         },
         {
           "m": "<b>261009GLE1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-09",
+          "ref": "261009GLE1",
           "t": "Glencore - MIM Copper - Fridge ABC Twin Door (261009GLE1)"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-20",
           "t": "Global Shop Services - Bathroom/toilet system gas leak service and repair (WO 11336)"
         },
         {
           "m": "<b>261008GUN1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-08",
+          "ref": "261008GUN1",
           "t": "Gunna Go Holiday Park - RO Membranes for Water Treatment System (261008GUN1)"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-11-20",
           "t": "JCU Estate Directorate - Buildings 47 and 48, service of Arium Comfort and Mini"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-12-02",
           "t": "JCU Vet - Pathology annual service of RO system and Arium Mini (June and November)"
         },
         {
           "m": "<b>261211LA</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-11",
+          "ref": "261211LA",
           "t": "Lady Annie - Sondax S110 PHE gaskets and collars (261211LA)"
         },
         {
           "m": "<b>261209KEP1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-10",
+          "ref": "261209KEP1",
           "t": "Logan Keppie - Whole house 3-stage UV filtration system"
         },
         {
           "m": "<b>261013MVO1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-13",
+          "ref": "261013MVO1",
           "t": "MVO Airconditioning - Hoshizaki KM-40C-HC ice machine"
         },
         {
           "m": "<b>261119PER1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-19",
+          "ref": "261119PER1",
           "t": "Perilya - Tower Press filter belt SG25-1/S2106-L1 (urgent)"
         },
         {
           "m": "<b>261015PRP1</b> &nbsp;&#183;&nbsp; Lene",
-          "t": "PRP - Undersink office water filter system"
+          "rcv": "2026-10-15",
+          "ref": "261015PRP1",
+          "t": "PRP - Undersink office water filter system",
+          "who": "Lene"
         },
         {
           "m": "<b>EWF-Q-261012-1406</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-12",
+          "ref": "EWF-Q-261012-1406",
           "t": "Quote - MVO Airconditioning - KM-40C-HC"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-22",
           "t": "South32 Cannington - 800 micron SS strainer screens x 8 (RFQ 6000356871)"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-11-30",
           "t": "South32 Cannington - Amiad 80mm screens x 2 (PO 4543521323)"
         },
         {
           "m": "<b>261211SOU1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-11",
+          "ref": "261211SOU1",
           "t": "South32 Cannington - Grundfos CRI20-12 vertical multistage pump"
         },
         {
           "m": "<b>261208SOU1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-12-08",
+          "ref": "261208SOU1",
           "t": "South32 Cannington - Resin EWF-CG8 IBC, quote for outstanding amount"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-10-20",
           "t": "South32 Cannington Port - Consumables for 2026 wet season"
         },
         {
           "m": "<b>261025SOU1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-25",
+          "ref": "261025SOU1",
           "t": "South32 Cannington Pty Ltd - 2 x trunnion filter housings and flange arrangement"
         },
         {
           "m": "<b>261027SOU1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-27",
+          "ref": "261027SOU1",
           "t": "South32 Cannington Pty Ltd - Honeywell DN50 water meters, SS flanges & reducing nipples (WO 415261014)"
         },
         {
           "m": "<b>261121SOU1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-16",
+          "ref": "261121SOU1",
           "t": "South32 Cannington Pty Ltd - RFQ 6000358414 via South32 portal (Cannington)"
         },
         {
           "m": "Needs assigning",
+          "rcv": "2026-09-29",
           "t": "St Benedict's School -Elkay water filters"
         },
         {
+          "due": "2026-09-28",
           "m": "<b>260928SUN1</b> &nbsp;&#183;&nbsp; Andrew S &nbsp;&#183;&nbsp; Due 28 Sep",
-          "t": "Sun Metals - 60 x 8\" brackish water RO membranes (PR 26006331-OR)"
+          "rcv": "2026-09-28",
+          "ref": "260928SUN1",
+          "t": "Sun Metals - 60 x 8\" brackish water RO membranes (PR 26006331-OR)",
+          "who": "Andrew S"
         },
         {
           "m": "<b>261015SUN1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-15",
+          "ref": "261015SUN1",
           "t": "Sun Metals Corporation - Metal canister filter housing for equipment flushing (RFQ 26006473-OR)"
         },
         {
           "m": "<b>261008SUN1</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-10-08",
+          "ref": "261008SUN1",
           "t": "Sun Metals Corporation - RFQ 26006507-OR"
         },
         {
           "m": "<b>260916SMC</b> &nbsp;&#183;&nbsp; Andrew S",
-          "t": "Sun Metals – Oil separator servicing"
+          "rcv": "2026-09-16",
+          "ref": "260916SMC",
+          "t": "Sun Metals – Oil separator servicing",
+          "who": "Andrew S"
         },
         {
           "m": "Lene",
-          "t": "Trent - Ice Machine"
+          "rcv": "2026-10-20",
+          "t": "Trent - Ice Machine",
+          "who": "Lene"
         },
         {
           "m": "<b>260508Vinta</b> &nbsp;&#183;&nbsp; Needs assigning",
+          "rcv": "2026-11-26",
+          "ref": "260508Vinta",
           "t": "Vinta - Duty/standby filtration and remineralisation system"
         }
       ],
@@ -1098,7 +1245,14 @@ const DATA = {
       "weekend": false
     }
   ],
-  "site": []
+  "site": [
+    {
+      "end": "2027-01-11",
+      "start": "2027-01-11",
+      "t": "Replace The Water Bubblers at St Benedicts Catholic School",
+      "who": "Eli"
+    }
+  ]
 };
 
 const SECONDS_PER_SCREEN = 30;
@@ -1131,7 +1285,7 @@ const SECONDS_PER_SCREEN = 30;
         <div class="week" id="weekGrid"></div>
       </div>
       <div class="site" id="siteBox" style="display:none">
-        <div class="sitehead"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><h3>Scheduled site work &middot; next 2 weeks</h3><span class="n" id="siteCount"></span></div>
+        <div class="sitehead"><span class="ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><h3 id="siteTitle">Scheduled site work &middot; next 2 weeks</h3><span class="n" id="siteCount"></span></div>
         <div class="tl" id="siteGrid"></div>
       </div>
       </div>
@@ -1304,6 +1458,77 @@ const SECONDS_PER_SCREEN = 30;
   /* how many cards fit before we start summarising */
   var MAX_CARDS = 7;
 
+
+  /* Request for Quotes as a list with an age timeline. Each bar runs from the
+     day the RFQ came in to today; once an RFQ is more than 30 days old its bar
+     goes grey. Needs "rcv" (YYYY-MM-DD) on the quote items; without it the
+     screen falls back to the old status columns. */
+  function buildRfqList(groups){
+    var WIN = 56, MAXR = 13, OLD = 30;
+    var SM = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var now = brisbaneNow();
+    var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+    function dayNo(s){
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
+      return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - t0) / 86400000) : null;
+    }
+    function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+    function pct(n){ return ((n + WIN) / WIN * 100).toFixed(3) + "%"; }   // n = day offset, -WIN..0
+
+    var rows = [];
+    groups.forEach(function(g, gi){
+      g.items.forEach(function(it){
+        var r = dayNo(it.rcv);
+        rows.push({g: g, gi: gi, it: it, age: r === null ? null : -r});
+      });
+    });
+    // Status order first, oldest first within a status.
+    rows.sort(function(a, b){ return a.gi - b.gi || (b.age == null ? -1 : b.age) - (a.age == null ? -1 : a.age); });
+
+    // Week gridlines on Mondays, labelled with the date.
+    var ticks = "", lbls = "";
+    for (var n = -WIN + 1; n <= 0; n++){
+      var d = new Date(t0 + n * 86400000);
+      if (d.getUTCDay() === 1){
+        ticks += '<div class="wk" style="left:' + pct(n) + '"></div>';
+        if (n < -4 && Math.abs(n + OLD) > 6) lbls += '<div class="wkl" style="left:' + pct(n) + '">' + d.getUTCDate() + ' ' + SM[d.getUTCMonth()] + '</div>';
+      }
+    }
+    var t30 = '<div class="t30" style="left:' + pct(-OLD) + '"></div>';
+    var html = '<div class="rfqrow rfqhead"><div>RFQ &middot; quote ref &middot; who</div><div>Status</div><div>Quote due</div>' +
+               '<div class="agetl">' + ticks + lbls + t30 + '<div class="t30l" style="left:' + pct(-OLD) + '">30 days</div><div class="now"></div><div class="nowl">Today</div></div>' +
+               '<div style="text-align:right">Age</div></div><div class="rfqbody">';
+    if (!rows.length) html += '<div class="empty" style="padding:26px">No open RFQs</div>';
+    rows.slice(0, MAXR).forEach(function(x){
+      var it = x.it, col = x.g.colour === "dim" ? "#39c5cf" : (C[x.g.colour] || C.dim);   // New RFQ in teal so it never looks like the over-30-days grey
+      var who = it.who ? "<b>" + esc(it.who) + "</b>" : '<span class="na">Needs assigning</span>';
+      var meta = (it.ref ? esc(it.ref) + " &nbsp;&middot;&nbsp; " : "") + who;
+      var due = "", dn = dayNo(it.due);
+      if (dn !== null){
+        var dd = new Date(t0 + dn * 86400000);
+        due = '<span class="due' + (dn < 0 ? " late" : "") + '">' + dd.getUTCDate() + " " + SM[dd.getUTCMonth()] + '</span>';
+      } else { due = '<span class="due">&ndash;</span>'; }
+      var bar = "", age = '<div class="age">&ndash;</div>';
+      if (x.age !== null){
+        var old = x.age > OLD, start = Math.max(-x.age, -WIN), cut = -x.age < -WIN;
+        bar = '<div class="agebar' + (old ? " old" : "") + (cut ? " cut" : "") + '" style="left:' + pct(start) +
+              ';right:0;background:' + col + '"><span class="dot"></span>' + (cut ? '<span class="arr">&lsaquo;</span>' : '') + '</div>';
+        age = '<div class="age' + (old ? " old" : "") + '">' + x.age + '<small>d</small></div>';
+      }
+      html += '<div class="rfqrow"><div style="min-width:0"><div class="rt">' + esc(it.t) + '</div><div class="rm">' + meta + '</div></div>' +
+              '<div><span class="stp"><i style="background:' + col + '"></i>' + esc(x.g.status) + '</span></div>' +
+              '<div>' + due + '</div>' +
+              '<div class="agetl">' + ticks + t30 + '<div class="now"></div>' + bar + '</div>' + age + '</div>';
+    });
+    html += '</div><div class="rfqfoot"><span class="key"><i style="background:linear-gradient(90deg,#39c5cf 0 25%,var(--blue) 25% 50%,var(--orange) 50% 75%,var(--purple) 75%)"></i>Under 30 days (status colour)</span>' +
+            '<span class="key"><i style="background:#4a5260"></i>Over 30 days</span>' +
+            '<span class="key">&lsaquo; started before ' + (function(){ var d = new Date(t0 - (WIN - 1) * 86400000); return d.getUTCDate() + " " + SM[d.getUTCMonth()]; })() + '</span>' +
+            (rows.length > MAXR ? '<span class="more">+' + (rows.length - MAXR) + ' more not shown (newest)</span>' : '<span class="more">' + rows.length + ' open</span>') + '</div>';
+    var host = document.getElementById("quoteCols");
+    host.className = "rfq";
+    host.innerHTML = html;
+  }
+
   function buildCols(target, groups, dropEmpty){
     var host = document.getElementById(target);
     host.innerHTML = "";
@@ -1362,47 +1587,82 @@ const SECONDS_PER_SCREEN = 30;
     var box = document.getElementById("siteBox");
     if (!Array.isArray(DATA.site)){ host.className = ""; host.style.height = "100%"; box.style.display = "none"; return; }
     host.className = "calsplit"; box.style.display = "";
-    var SPAN = 14, ROWS = 5, SD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    var SPAN = 14, ROWS = 5, LEAD = 3;
+    var SD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    var SM = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     var now = brisbaneNow();
     var t0 = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
     function dayNo(s){
       var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || ""));
       return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - t0) / 86400000) : null;
     }
+    function dayOf(n){ return new Date(t0 + n * 86400000); }
     function esc(x){ return String(x == null ? "" : x).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
     var truck = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 6h11v9H2zM13 9h4l3 3v3h-7zM6 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>';
-    var vis = DATA.site.map(function(v){
+
+    // Every visit that has not finished yet, soonest first.
+    var all = DATA.site.map(function(v){
       var a = dayNo(v.start), b = dayNo(v.end || v.start);
       if (a === null) return null;
       if (b === null || b < a) b = a;
       return {v: v, a: a, b: b};
-    }).filter(function(x){ return x && x.b >= 0 && x.a < SPAN; })
+    }).filter(function(x){ return x && x.b >= 0; })
       .sort(function(x, y){ return x.a - y.a || x.b - y.b; });
+
+    // Normally the window is today plus 13 days. If nothing is booked in it,
+    // jump ahead to start a few days before the next visit, and show the skipped
+    // stretch as one hatched amber column so nobody mistakes it for "this week".
+    var off = 0;
+    if (all.length && all[0].a >= SPAN) off = all[0].a - LEAD;
+    var gap = off > 0;
+    var vis = all.filter(function(x){ return x.a < off + SPAN; });
+
+    var grid = document.getElementById("siteGrid");
+    grid.className = "tl" + (gap ? " gap" : "");
+    var c0 = gap ? 3 : 2;   // first day column
     var html = '<div class="lh" style="grid-column:1;grid-row:1">Job &middot; where &middot; who</div>';
-    for (var i = 0; i < SPAN; i++){
-      var d = new Date(t0 + i * 86400000), wd = d.getUTCDay();
-      var cls = (i === 0 ? "td" : "") + (wd === 0 || wd === 6 ? " we" : "");
-      html += '<div class="dh ' + cls + '" style="grid-column:' + (i + 2) + ';grid-row:1">' +
-              (i === 0 ? "Today" : SD[wd]) + '<b>' + d.getUTCDate() + '</b></div>' +
-              '<div class="colbg ' + cls + '" style="grid-column:' + (i + 2) + '"></div>';
+    if (gap){
+      var wks = Math.floor(off / 7), dys = off % 7;
+      var big = wks >= 1 ? wks : off, unit = wks >= 1 ? (wks === 1 ? "week" : "weeks") : (off === 1 ? "day" : "days");
+      var last = dayOf(off - 1);
+      html += '<div class="dh gp" style="grid-column:2;grid-row:1">Today<b>' + now.getUTCDate() + '</b></div>' +
+              '<div class="gapcol" style="grid-column:2"><div class="gs">&#8942;</div><div class="gn">' + big +
+              (wks >= 1 && dys ? '+' : '') + '</div><div class="gu">' + unit + '</div>' +
+              '<div class="gt">nothing booked<br>to ' + last.getUTCDate() + ' ' + SM[last.getUTCMonth()] + '</div>' +
+              '<div class="gs">&#8942;</div></div>';
     }
-    if (!vis.length){
-      html += '<div class="siteempty">No site visits booked in the next 2 weeks</div>';
+    for (var i = 0; i < SPAN; i++){
+      var n = off + i, d = dayOf(n), wd = d.getUTCDay();
+      var cls = (n === 0 ? "td" : "") + (wd === 0 || wd === 6 ? " we" : "");
+      var lbl = n === 0 ? "Today" : SD[wd];
+      var num = d.getUTCDate() + ((gap && (i === 0 || d.getUTCDate() === 1)) ? " " + SM[d.getUTCMonth()] : "");
+      html += '<div class="dh ' + cls + '" style="grid-column:' + (i + c0) + ';grid-row:1">' + lbl + '<b>' + num + '</b></div>' +
+              '<div class="colbg ' + cls + '" style="grid-column:' + (i + c0) + '"></div>';
+    }
+    if (!all.length){
+      html += '<div class="siteempty">No site visits booked</div>';
     }
     vis.slice(0, ROWS).forEach(function(x, r){
-      var v = x.v, a = Math.max(x.a, 0), b = Math.min(x.b, SPAN - 1), n = b - a + 1;
+      var v = x.v, a = Math.max(x.a, off), b = Math.min(x.b, off + SPAN - 1), span = b - a + 1;
       var meta = [v.where ? esc(v.where) : "", v.who ? "<b>" + esc(v.who) + "</b>" : ""].filter(Boolean).join(" &nbsp;&middot;&nbsp; ");
       html += '<div class="lab" style="grid-column:1;grid-row:' + (r + 2) + '"><div class="lt">' + esc(v.t) + '</div>' +
               (meta ? '<div class="lm">' + meta + '</div>' : '') + '</div>';
-      var cut = (x.a < 0 ? " cut-l" : "") + (x.b > SPAN - 1 ? " cut-r" : "");
-      html += '<div class="vbar' + cut + '" style="grid-column:' + (a + 2) + ' / span ' + n + ';grid-row:' + (r + 2) + '">' +
-              (n > 1 ? '<span class="tk">' + truck + '</span>' : '') +
+      var cut = (x.a < off ? " cut-l" : "") + (x.b > off + SPAN - 1 ? " cut-r" : "");
+      html += '<div class="vbar' + cut + '" style="grid-column:' + (a - off + c0) + ' / span ' + span + ';grid-row:' + (r + 2) + '">' +
+              (span > 1 ? '<span class="tk">' + truck + '</span>' : '') +
               '<span class="bm">' + esc(v.time || "All day") + '</span></div>';
     });
-    document.getElementById("siteGrid").innerHTML = html;
+    grid.innerHTML = html;
+
+    var first = dayOf(off), lastDay = dayOf(off + SPAN - 1);
+    document.getElementById("siteTitle").innerHTML = gap
+      ? "Scheduled site work &middot; next visit " + SD[dayOf(all[0].a).getUTCDay()] + " " + dayOf(all[0].a).getUTCDate() + " " + SM[dayOf(all[0].a).getUTCMonth()]
+      : "Scheduled site work &middot; next 2 weeks";
     var extra = vis.length - ROWS;
-    document.getElementById("siteCount").textContent = vis.length === 1 ? "1 visit" :
-      vis.length + " visits" + (extra > 0 ? "  \u00b7  " + extra + " more not shown" : "");
+    document.getElementById("siteCount").textContent = !vis.length ? "" :
+      (vis.length === 1 ? "1 visit" : vis.length + " visits") +
+      (gap ? "  \u00b7  " + first.getUTCDate() + " " + SM[first.getUTCMonth()] + " to " + lastDay.getUTCDate() + " " + SM[lastDay.getUTCMonth()] : "") +
+      (extra > 0 ? "  \u00b7  " + extra + " more not shown" : "");
   }
 
   function buildCalendar(){
@@ -1781,9 +2041,9 @@ const SECONDS_PER_SCREEN = 30;
   /* The riddle screen also carries the Christmas countdown, which needs no
      data, so this screen is always in the rotation. With no riddle on the
      data page the countdown has the screen to itself. */
-  /* Customer service toolbox talk. Fixed content, needs no data, always shown. */
-  NAMES.push("Dealing with customers");
-  screens.push(document.getElementById("s6"));
+  /* Customer service toolbox talk (#s6) taken out of the rotation 14 Dec 2026.
+     Its markup is still above; to bring it back, push "Dealing with customers"
+     onto NAMES and #s6 onto screens here. */
 
   if (SB){
     NAMES.push("Sales vs budget");
@@ -1836,9 +2096,9 @@ const SECONDS_PER_SCREEN = 30;
   /* Quotes already sent are off the wall: the screen is about RFQs still
      being worked on. The data page still carries the group; it is dropped
      here so there is one place to change if it is ever wanted back. */
-  buildCols("quoteCols", DATA.quotes.filter(function(g){
-    return g.status !== "Quote sent";
-  }), false);
+  var openQ = DATA.quotes.filter(function(g){ return g.status !== "Quote sent"; });
+  var hasAge = openQ.some(function(g){ return g.items.some(function(it){ return it.rcv; }); });
+  if (hasAge){ buildRfqList(openQ); } else { buildCols("quoteCols", openQ, false); }
   buildCalendar();
   buildSite();
   if (insRows.length){ buildInsurance(); }
