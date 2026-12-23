@@ -273,43 +273,41 @@
      the only reason to look again tomorrow. */
   .ridwrap{display:flex;flex-direction:column;gap:26px;height:100%}
   .ridtop{flex:1;min-height:0;display:flex;gap:26px}
-  /* Christmas countdown, a narrow card beside the riddle. Worked out in the
-     browser in Brisbane time, so it needs nothing from the data. */
+  /* Birthday countdown (was the Christmas countdown until 23 Dec 2026), a
+     narrow card beside the riddle. Worked out in the browser in Brisbane time,
+     so it needs nothing from the data. Element ids stay "xmas*". */
   .xmas{flex:0 0 400px;position:relative;overflow:hidden;border-radius:14px;
-    border:1px solid #4a1d22;
-    background:radial-gradient(ellipse at 50% 38%,#7a1c24 0%,#4e0f16 55%,#2a080c 100%);
+    border:1px solid #3d2160;
+    background:radial-gradient(ellipse at 50% 38%,#5b2a8c 0%,#341559 55%,#1a0a30 100%);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;gap:10px;padding:150px 24px 175px}
   .xmas > *{position:relative;z-index:2}
   .xmas .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
   .xmas .xk{font-size:20px;letter-spacing:3px;text-transform:uppercase;
-    color:#f4d58d;font-weight:700}
+    color:#ffd166;font-weight:700}
   .xmas .xn{font-size:170px;font-weight:800;line-height:1;color:#fff;
     font-variant-numeric:tabular-nums;letter-spacing:-4px;
-    text-shadow:0 0 28px rgba(255,90,90,.55),0 4px 0 #8f1d26}
+    text-shadow:0 0 28px rgba(255,120,220,.55),0 4px 0 #7a2a8f}
   .xmas .xl{font-size:30px;font-weight:700;line-height:1.25;color:#fff}
-  .xmas .xd{font-size:20px;color:#f1c9c9}
+  .xmas .xd{font-size:20px;color:#e2cdf5}
   .xmas.day .xn{font-size:110px;letter-spacing:0}
-  /* garland and baubles, swinging gently */
-  .xmas .bb{transform-box:fill-box;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite}
+  /* bunting and balloons, swaying gently */
+  .xmas .bb{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite}
   .xmas .bb:nth-child(2n){animation-duration:5.3s;animation-delay:-1.2s}
   .xmas .bb:nth-child(3n){animation-duration:3.9s;animation-delay:-2.4s}
-  @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
-  /* snow */
+  @keyframes sway{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+  /* falling confetti */
   .xmas .snow{position:absolute;inset:0;z-index:1;pointer-events:none}
-  .xmas .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.8;
+  .xmas .snow i{position:absolute;top:-14px;border-radius:2px;opacity:.9;
     animation:fall linear infinite}
-  @keyframes fall{to{transform:translate(18px,800px)}}
+  @keyframes fall{to{transform:translate(18px,800px) rotate(540deg)}}
   .xmas .santa{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:1;
     animation:peek 6s ease-in-out infinite}
   @keyframes peek{0%,100%{transform:translate(-50%,6px)}50%{transform:translate(-50%,-4px)}}
-  .xmas .sw{transform-box:fill-box;animation:sweat 2.6s ease-in infinite}
-  .xmas .sw2{animation-delay:-1.3s}
-  @keyframes sweat{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(34px);opacity:0}}
-  .xmas .dr{stroke-dasharray:30;animation:drip 3.2s linear infinite}
-  .xmas .dr2{animation-delay:-1.6s}
-  @keyframes drip{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-  @media (prefers-reduced-motion:reduce){.xmas .bb,.xmas .snow i,.xmas .santa,.xmas .sw,.xmas .dr{animation:none}}
+  .xmas .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
+  .xmas .fl:nth-of-type(2n){animation-duration:.7s}
+  @keyframes flick{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.85,1.12) rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){.xmas .bb,.xmas .snow i,.xmas .santa,.xmas .fl{animation:none}}
   .ridmain{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);
     border-radius:14px;padding:40px 64px;display:flex;flex-direction:column;
     align-items:center;justify-content:center;text-align:center;gap:28px}
@@ -399,7 +397,7 @@
    DATA  -  this whole block is replaced automatically each refresh.
    ===================================================================== */
 const DATA = {
-  "generated": "Wednesday 23 December 2026, 1:02pm",
+  "generated": "Wednesday 23 December 2026, 2:02pm",
   "insurance": [
     {
       "days": 469,
@@ -1393,41 +1391,23 @@ const SECONDS_PER_SCREEN = 30;
             <div class="ridhint" id="ridHint"></div>
           </div>
           <div class="xmas" id="xmas">
-            <svg class="deco" viewBox="0 0 400 160" preserveAspectRatio="xMidYMin meet" style="height:auto;bottom:auto" aria-hidden="true">
-              <path d="M-10 18 Q40 58 90 26 Q140 62 200 28 Q260 62 310 26 Q360 58 410 18" fill="none" stroke="#1f6b3a" stroke-width="14" stroke-linecap="round"/>
-              <path d="M-10 18 Q40 58 90 26 Q140 62 200 28 Q260 62 310 26 Q360 58 410 18" fill="none" stroke="#2f8f4e" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round"/>
-              <g>
-                <g class="bb"><line x1="40" y1="40" x2="40" y2="78" stroke="#e8c46a" stroke-width="1.5"/><rect x="34" y="74" width="12" height="8" rx="2" fill="#e8c46a"/><circle cx="40" cy="96" r="16" fill="#d7263d"/><circle cx="35" cy="90" r="5" fill="#fff" opacity=".45"/></g>
-                <g class="bb"><line x1="118" y1="44" x2="118" y2="104" stroke="#e8c46a" stroke-width="1.5"/><rect x="112" y="100" width="12" height="8" rx="2" fill="#e8c46a"/><circle cx="118" cy="124" r="19" fill="#f4c542"/><path d="M100 120 Q118 112 136 120" stroke="#d7263d" stroke-width="3" fill="none"/><circle cx="112" cy="117" r="5" fill="#fff" opacity=".5"/></g>
-                <g class="bb"><line x1="200" y1="44" x2="200" y2="66" stroke="#e8c46a" stroke-width="1.5"/><polygon points="200,62 205,76 220,76 208,85 213,100 200,91 187,100 192,85 180,76 195,76" fill="#f4d58d"/></g>
-                <g class="bb"><line x1="282" y1="44" x2="282" y2="96" stroke="#e8c46a" stroke-width="1.5"/><rect x="276" y="92" width="12" height="8" rx="2" fill="#e8c46a"/><circle cx="282" cy="116" r="19" fill="#2f8f4e"/><path d="M264 112 Q282 104 300 112 M264 120 Q282 128 300 120" stroke="#f4d58d" stroke-width="2.5" fill="none"/><circle cx="276" cy="109" r="5" fill="#fff" opacity=".45"/></g>
-                <g class="bb"><line x1="360" y1="40" x2="360" y2="70" stroke="#e8c46a" stroke-width="1.5"/><rect x="354" y="66" width="12" height="8" rx="2" fill="#e8c46a"/><circle cx="360" cy="88" r="15" fill="#3a7bd5"/><circle cx="355" cy="83" r="4.5" fill="#fff" opacity=".45"/></g>
-              </g>
-            </svg>
+<svg class="deco" viewBox="0 0 400 160" preserveAspectRatio="xMidYMin meet" style="height:auto;bottom:auto" aria-hidden="true"><path d="M-10 14 L40 40 L90 22 L140 44 L200 24 L260 44 L310 22 L360 40 L410 14" fill="none" stroke="#e2cdf5" stroke-width="2"/><path d="M-5 22 L15 22 L5 46 Z" fill="#ff5d8f"/><path d="M15 32 L35 32 L25 56 Z" fill="#ffd166"/><path d="M45 35 L65 35 L55 59 Z" fill="#06d6a0"/><path d="M65 27 L85 27 L75 51 Z" fill="#4cc9f0"/><path d="M95 29 L115 29 L105 53 Z" fill="#ff9f1c"/><path d="M115 37 L135 37 L125 61 Z" fill="#c77dff"/><path d="M148 38 L168 38 L158 62 Z" fill="#ff5d8f"/><path d="M172 30 L192 30 L182 54 Z" fill="#ffd166"/><path d="M208 30 L228 30 L218 54 Z" fill="#06d6a0"/><path d="M232 38 L252 38 L242 62 Z" fill="#4cc9f0"/><path d="M265 37 L285 37 L275 61 Z" fill="#ff9f1c"/><path d="M285 29 L305 29 L295 53 Z" fill="#c77dff"/><path d="M315 27 L335 27 L325 51 Z" fill="#ff5d8f"/><path d="M335 35 L355 35 L345 59 Z" fill="#ffd166"/><path d="M365 32 L385 32 L375 56 Z" fill="#06d6a0"/><path d="M385 22 L405 22 L395 46 Z" fill="#4cc9f0"/><g><g class="bb"><path d="M46 116 q-6 13.333333333333334 4 25.0 q8 10.0 -2 40" fill="none" stroke="#e2cdf5" stroke-width="1.5" opacity=".7"/><ellipse cx="46" cy="92" rx="17" ry="20" fill="#ff5d8f"/><path d="M42 112 l4 6 l4 -6 z" fill="#ff5d8f"/><ellipse cx="40" cy="85" rx="4" ry="6" fill="#fff" opacity=".4"/></g><g class="bb"><path d="M116 133 q-6 10.0 4 18.75 q8 7.5 -2 30" fill="none" stroke="#e2cdf5" stroke-width="1.5" opacity=".7"/><ellipse cx="116" cy="112" rx="14" ry="17" fill="#ffd166"/><path d="M112 129 l4 6 l4 -6 z" fill="#ffd166"/><ellipse cx="111" cy="106" rx="3" ry="5" fill="#fff" opacity=".4"/></g><g class="bb"><path d="M282 130 q-6 10.666666666666666 4 20.0 q8 8.0 -2 32" fill="none" stroke="#e2cdf5" stroke-width="1.5" opacity=".7"/><ellipse cx="282" cy="108" rx="15" ry="18" fill="#06d6a0"/><path d="M278 126 l4 6 l4 -6 z" fill="#06d6a0"/><ellipse cx="277" cy="102" rx="3" ry="5" fill="#fff" opacity=".4"/></g><g class="bb"><path d="M356 114 q-6 13.333333333333334 4 25.0 q8 10.0 -2 40" fill="none" stroke="#e2cdf5" stroke-width="1.5" opacity=".7"/><ellipse cx="356" cy="90" rx="17" ry="20" fill="#4cc9f0"/><path d="M352 110 l4 6 l4 -6 z" fill="#4cc9f0"/><ellipse cx="350" cy="83" rx="4" ry="6" fill="#fff" opacity=".4"/></g></g></svg>
             <div class="snow" id="xmasSnow" aria-hidden="true"></div>
-            <svg class="santa" width="230" height="170" viewBox="0 0 230 170" aria-hidden="true">
-              <!-- melting snowman -->
-              
-              <path d="M48 152 Q44 126 72 112 Q115 96 160 112 Q190 126 184 152 Q176 160 168 152 Q160 162 150 154 Q132 162 116 154 Q100 162 86 154 Q72 162 62 154 Q54 160 48 152 Z" fill="#fff"/>
-              <ellipse cx="116" cy="157" rx="104" ry="9" fill="#bfe0f5" opacity=".9"/>
-              <ellipse cx="96" cy="155" rx="30" ry="3" fill="#fff" opacity=".6"/>
-              <path class="dr dr2" d="M86 128 q-5 12 1 22 M150 130 q6 12 0 20" stroke="#dbeaf3" stroke-width="5" fill="none" stroke-linecap="round"/>
-              <circle cx="96" cy="128" r="5" fill="#2a1a1a"/><circle cx="118" cy="140" r="5" fill="#2a1a1a"/>
-              <ellipse cx="117" cy="72" rx="40" ry="38" fill="#fff"/>
-              <path class="dr" d="M86 94 q-3 12 3 22 M150 88 q5 10 1 20" stroke="#dbeaf3" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path d="M90 52 L108 45 M128 45 L146 52" stroke="#2a1a1a" stroke-width="3" fill="none" stroke-linecap="round"/>
-              <circle cx="100" cy="62" r="6" fill="#2a1a1a"/><circle cx="136" cy="62" r="6" fill="#2a1a1a"/><circle cx="102" cy="60" r="2" fill="#fff"/><circle cx="138" cy="60" r="2" fill="#fff"/>
-              <path d="M117 70 L148 86 L118 80 Z" fill="#f08a24"/>
-              <path d="M102 92 q4 -4 8 0 q4 4 8 0 q4 -4 8 0 q4 4 8 0" stroke="#2a1a1a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="sw" d="M158 44 q6 10 0 14 q-6 -4 0 -14 Z" fill="#8fd0f5"/>
-              <path class="sw sw2" d="M74 54 q5 8 0 12 q-5 -4 0 -12 Z" fill="#8fd0f5"/>
-              <path d="M78 36 Q84 4 118 4 Q152 4 156 36 Z" fill="#2f8f4e"/>
-              <rect x="72" y="32" width="90" height="12" rx="6" fill="#d7263d"/>
-              <circle cx="118" cy="4" r="8" fill="#d7263d"/>
-              <path d="M70 120 L28 96 M40 103 L30 88" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>
-              <path d="M162 120 L204 104 M192 109 L206 96" stroke="#6b4423" stroke-width="5" stroke-linecap="round"/>
+<svg class="santa" width="230" height="170" viewBox="0 0 230 170" aria-hidden="true">
+              <!-- birthday cake -->
+              <ellipse cx="115" cy="164" rx="100" ry="10" fill="#000" opacity=".25"/>
+              <rect x="30" y="112" width="170" height="56" rx="10" fill="#f7a8c4"/>
+              <path d="M30 124 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 v-12 h-170 z" fill="#fff"/>
+              <rect x="30" y="148" width="170" height="8" fill="#e0789f"/>
+              <rect x="52" y="74" width="126" height="44" rx="8" fill="#ffd9e6"/>
+              <path d="M52 84 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 q10 10 21 0 v-10 h-126 z" fill="#fff"/>
+              <circle cx="70" cy="100" r="3" fill="#ff5d8f"/><circle cx="96" cy="104" r="3" fill="#06d6a0"/><circle cx="124" cy="99" r="3" fill="#4cc9f0"/><circle cx="152" cy="104" r="3" fill="#ffd166"/>
+              <circle cx="58" cy="138" r="3.5" fill="#c77dff"/><circle cx="92" cy="142" r="3.5" fill="#ffd166"/><circle cx="130" cy="137" r="3.5" fill="#06d6a0"/><circle cx="168" cy="141" r="3.5" fill="#4cc9f0"/>
+              <rect x="80" y="44" width="8" height="32" rx="3" fill="#4cc9f0"/><rect x="111" y="40" width="8" height="36" rx="3" fill="#ffd166"/><rect x="142" y="44" width="8" height="32" rx="3" fill="#06d6a0"/>
+              <path class="fl" d="M84 44 q-7 -10 0 -22 q7 12 0 22 z" fill="#ffb703"/><path class="fl" d="M115 40 q-7 -10 0 -22 q7 12 0 22 z" fill="#ffb703"/><path class="fl" d="M146 44 q-7 -10 0 -22 q7 12 0 22 z" fill="#ffb703"/>
+              <path d="M84 41 q-3 -5 0 -10 q3 5 0 10 z" fill="#fff3b0"/><path d="M115 37 q-3 -5 0 -10 q3 5 0 10 z" fill="#fff3b0"/><path d="M146 41 q-3 -5 0 -10 q3 5 0 10 z" fill="#fff3b0"/>
             </svg>
-            <div class="xk">Countdown</div>
+            <div class="xk">Birthday countdown</div>
             <div class="xn" id="xmasN"></div>
             <div class="xl" id="xmasL"></div>
             <div class="xd" id="xmasD"></div>
@@ -1946,51 +1926,49 @@ const SECONDS_PER_SCREEN = 30;
     }
   }
 
-  /* ---------- Christmas countdown ----------
-     Days from today's date on the TV to 25 December, counted on calendar
-     dates rather than hours so it ticks over at midnight. On the day it says
-     so; from Boxing Day it counts to next year. The page reloads every ten
-     minutes, which keeps the number right across midnight. */
+  /* ---------- Birthday countdown (replaced the Christmas countdown 23 Dec 2026) ----------
+     Days from today's date on the TV to 7 January, counted on calendar dates
+     so it ticks over at midnight. On the day it says Happy Birthday; from
+     8 January it counts to next year. Function and ids keep their old names. */
+  var BDAY_MONTH = 0, BDAY_DAY = 7;   // 7 January
   function buildXmas(){
     var now = brisbaneNow();
     var y = now.getUTCFullYear();
     var today = Date.UTC(y, now.getUTCMonth(), now.getUTCDate());
-    var xmas = Date.UTC(y, 11, 25);
-    if (today > xmas){ xmas = Date.UTC(y + 1, 11, 25); }
-    var n = Math.round((xmas - today) / 86400000);
-    /* cheeky: the board shows three days fewer than the real count, and
-       says Merry Christmas from 22 December */
-    n = n <= 3 ? 0 : n - 3;
+    var bd = Date.UTC(y, BDAY_MONTH, BDAY_DAY);
+    if (today > bd){ bd = Date.UTC(y + 1, BDAY_MONTH, BDAY_DAY); }
+    var n = Math.round((bd - today) / 86400000);
 
     var box = document.getElementById("xmas");
     var N = document.getElementById("xmasN");
     var L = document.getElementById("xmasL");
     var D = document.getElementById("xmasD");
-    var wd = DAYS[new Date(xmas).getUTCDay()];
+    var dd = new Date(bd);
 
     if (n === 0){
       box.className = "xmas day";
-      N.textContent = "🎄";
-      L.textContent = "Merry Christmas!";
+      N.textContent = "\ud83c\udf82";
+      L.textContent = "Happy Birthday!";
       D.textContent = "";
     } else {
       box.className = "xmas";
       N.textContent = n;
-      L.textContent = (n === 1 ? "day" : "days") + " until Christmas";
-      D.textContent = wd + " 25 December " + new Date(xmas).getUTCFullYear();
+      L.textContent = (n === 1 ? "day" : "days") + " until birthday";
+      D.textContent = DAYS[dd.getUTCDay()] + " " + BDAY_DAY + " " + MONTHS[BDAY_MONTH] + " " + dd.getUTCFullYear();
     }
   }
 
-  /* falling snow in the Christmas card, built once */
+  /* falling confetti in the birthday card, built once */
   (function(){
     var host = document.getElementById("xmasSnow"); if (!host) return;
+    var C = ["#ff5d8f","#ffd166","#06d6a0","#4cc9f0","#ff9f1c","#c77dff","#ffffff"];
     for (var k = 0; k < 34; k++){
-      var f = document.createElement("i"), s = 3 + (k * 7 % 6);
+      var f = document.createElement("i"), s = 5 + (k * 7 % 5);
       f.style.left = (k * 37 % 100) + "%";
-      f.style.width = f.style.height = s + "px";
+      f.style.width = s + "px"; f.style.height = Math.round(s * 1.6) + "px";
+      f.style.background = C[k % C.length];
       f.style.animationDuration = (7 + (k * 13 % 9)) + "s";
       f.style.animationDelay = (-(k * 1.7 % 12)) + "s";
-      f.style.opacity = (0.35 + (k % 5) * 0.12).toFixed(2);
       host.appendChild(f);
     }
   })();
